@@ -1,6 +1,7 @@
 import { companyDetails } from "../data/constant";
 
 const EMAIL_API_URL =
+  process.env.REACT_APP_EMAIL_API_URL ||
   "https://send-mail-redirect-boostmysites.vercel.app/send-email";
 
 export async function sendContactEmail({ subject, body, replyTo }) {
