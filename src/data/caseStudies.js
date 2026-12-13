@@ -8,9 +8,11 @@ import {
   Cloud,
   Database,
   Factory,
+  FileSearch,
   Gauge,
   HeartPulse,
   Home,
+  Inbox,
   LayoutDashboard,
   Link2,
   MonitorSmartphone,
@@ -18,9 +20,13 @@ import {
   Network,
   Radio,
   ShieldCheck,
+  Sparkles,
   Sun,
   TrendingUp,
+  Truck,
+  UserCheck,
   Users,
+  Wallet,
   Warehouse,
   Wifi,
   Wind,
@@ -28,10 +34,12 @@ import {
 } from "lucide-react";
 import batteryOverviewImg from "../assets/images/case-studies/battery-health-monitoring-overview.webp";
 import batteryFieldImg from "../assets/images/case-studies/battery-monitoring-field.webp";
+import enterpriseAutomationImg from "../assets/images/case-studies/enterprise-automation-overview.webp";
 
 export const caseStudies = [
   {
     slug: "battery-health-monitoring",
+    featured: true,
     badge: "Flagship Case Study",
     status: "Active Engagement",
     category: "Industrial IoT · Energy Infrastructure",
@@ -436,6 +444,140 @@ export const caseStudies = [
     seoTitle: "Smart Assisted Living — Healthcare IoT Capability | Monk11",
     seoDescription:
       "Wearables and room sensors streaming vitals and alerts to caregivers, with per-resident thresholds and full history for compliance.",
+  },
+  {
+    slug: "enterprise-workflow-automation",
+    featured: true,
+    badge: "Featured Case Study",
+    status: "Active Engagement",
+    category: "Enterprise AI · Workflow & Finance Automation",
+    title: "AI-Powered Enterprise Workflow & Finance Automation",
+    accent: "Workflow & Finance Automation",
+    subtitle:
+      "One connected automation layer across commercial, procurement & finance",
+    cardImage: enterpriseAutomationImg,
+    cardImageAlt:
+      "AI-powered automation for industrial operations — enquiries by email, WhatsApp and PDF/Excel flow through an AI engine into Zoho CRM, Zoho Books and warehouse management, driving RFQ processing, quotations, sales orders, purchase orders, dispatch and finance reporting",
+    cardImageFit: "contain",
+    overviewImage: enterpriseAutomationImg,
+    overviewImageAlt:
+      "AI-Powered Automation for Industrial Operations overview diagram — enquiry channels, AI document understanding, Zoho/warehouse integration, the 6-step workflow, and the RFQ management dashboard",
+    intro:
+      "For an engineering & industrial supply business, Monk11 is building an AI-assisted automation layer across 10 business workflows — from customer enquiry to quotation, procurement, dispatch and finance — directly inside their existing Zoho and warehouse systems.",
+    stats: [
+      { value: "10", label: "business workflows automated" },
+      { value: "2", label: "core divisions — commercial & finance" },
+      { value: "4", label: "delivery milestones" },
+    ],
+    problemKicker: "Challenges",
+    problemIntro:
+      "Enquiries, quotations, procurement and finance were running as separate, manual workflows — so nothing was visible end to end, and small teams absorbed the busywork.",
+    challenges: [
+      {
+        title: "Manual document processing",
+        desc: "Customer RFQs and quotations handled by hand across PDF, Excel and Word formats.",
+      },
+      {
+        title: "Disconnected operations",
+        desc: "Sales, procurement, dispatch and finance ran as separate, uncoordinated workflows.",
+      },
+      {
+        title: "Scattered financial visibility",
+        desc: "AP/AR, GST reconciliation and collections tracked manually with no consolidated reporting.",
+      },
+    ],
+    resultsKicker: "Key Results (Targeted)",
+    results: [
+      {
+        title: "One connected ecosystem",
+        desc: "Commercial, procurement and finance workflows unified inside the client's existing Zoho and WMS systems.",
+      },
+      {
+        title: "AI-assisted document handling",
+        desc: "Enquiries and RFQs processed with AI-driven product matching and quotation drafting.",
+      },
+      {
+        title: "Consolidated management visibility",
+        desc: "A single reporting layer across sales, procurement and financial operations.",
+      },
+    ],
+    solutionKicker: "How It Works",
+    solutionIntro:
+      "We mapped the client's full enquiry-to-cash cycle and layered AI automation on top of it — inside their existing Zoho and warehouse systems, not a separate app. AI reads incoming RFQs, matches products against the item master, and drafts quotations using historical pricing; confirmed orders flow into procurement, dispatch and finance, with people kept in the loop on pricing and uncertain matches.",
+    flow: [
+      {
+        icon: Inbox,
+        label: "Enquiry & RFQ Intake",
+        desc: "Customer documents and specs arrive across PDF, Excel and Word",
+      },
+      {
+        icon: Sparkles,
+        label: "AI Matching & Quotation",
+        desc: "Product matching against the item master and quotation drafting from historical pricing",
+      },
+      {
+        icon: Truck,
+        label: "Order, Procurement & Dispatch",
+        desc: "Confirmed orders flow into procurement and warehouse dispatch",
+      },
+      {
+        icon: Wallet,
+        label: "Finance & Reconciliation",
+        desc: "AP/AR, GST reconciliation, expense and collections tracking",
+      },
+      {
+        icon: LayoutDashboard,
+        label: "Unified Management Dashboards",
+        desc: "Consolidated operational and financial visibility for leadership",
+      },
+    ],
+    techStack: [
+      "Zoho CRM / Zoho Books",
+      "Custom WMS",
+      "Large Language Models (LLMs)",
+      "REST APIs",
+      "Email & WhatsApp Integration",
+      "Workflow Orchestration",
+    ],
+    whyItWorks: [
+      {
+        icon: FileSearch,
+        title: "AI document understanding",
+        desc: "Reads RFQs across PDF, Excel & Word to extract products and specs automatically.",
+      },
+      {
+        icon: UserCheck,
+        title: "Human-in-the-loop",
+        desc: "People stay in control of pricing decisions and uncertain product matches.",
+      },
+      {
+        icon: Link2,
+        title: "Native Zoho integration",
+        desc: "Automation runs inside the client's existing CRM, Books and warehouse system.",
+      },
+    ],
+    platformFeatures: [
+      { module: "01 — RFQ Management", functionality: "AI-powered enquiry intake" },
+      { module: "02 — Quotation Management", functionality: "AI-assisted quotation drafting" },
+      { module: "03 — Sales Order Management", functionality: "Commercial automation" },
+      { module: "04 — Procurement & Dispatch", functionality: "Commercial automation" },
+      { module: "05 — Accounts Payable", functionality: "Finance automation" },
+      { module: "06 — Accounts Receivable", functionality: "Finance automation" },
+      { module: "07 — GST Reconciliation", functionality: "Finance automation" },
+      { module: "08 — Expense Management", functionality: "Finance automation" },
+      { module: "09 — Collections Management", functionality: "Finance automation" },
+      { module: "10 — MIS Reports & Dashboards", functionality: "Consolidated reporting" },
+    ],
+    disclaimer:
+      "This is an active engagement. The results above are targeted outcomes the automation layer is designed to deliver, not yet independently measured.",
+    cta: {
+      title: "Running sales, procurement and finance",
+      accent: "as separate tools?",
+      body: "Monk11 can map your enquiry-to-cash cycle and automate it inside the systems you already run — no rip-and-replace.",
+    },
+    seoTitle: "AI-Powered Enterprise Workflow & Finance Automation — Case Study | Monk11",
+    seoDescription:
+      "How Monk11 is unifying commercial, procurement and finance workflows for an engineering & industrial supply business inside their existing Zoho and warehouse systems.",
   },
 ];
 

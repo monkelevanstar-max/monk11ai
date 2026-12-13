@@ -1,7 +1,8 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Radio } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import ContactForm from "../components/ContactForm";
+import FeaturedCaseStudyBanner from "../components/FeaturedCaseStudyBanner";
 import Seo from "../components/Seo";
 import { pageSeo } from "../data/seo";
 import { caseStudies } from "../data/caseStudies";
@@ -18,7 +19,8 @@ const accentTitle = (title, accent, colorClass = "text-primary") => {
   );
 };
 
-const [flagship, ...rest] = caseStudies;
+const featured = caseStudies.filter((item) => item.featured);
+const rest = caseStudies.filter((item) => !item.featured);
 
 const CaseStudies = () => {
   useEffect(() => {
@@ -41,79 +43,22 @@ const CaseStudies = () => {
         <div className="wrapper relative z-10 max-w-3xl min-h-[32vh] space-y-6">
           <p className="section-kicker">Case Studies</p>
           <h1 className="text-[2.35rem] sm:text-5xl lg:text-[4.35rem] font-bold leading-[1.05] tracking-tight">
-            Industrial IoT,{" "}
+            Real systems,{" "}
             <span className="text-primary">built for real operations.</span>
           </h1>
           <p className="text-ink/60 text-base md:text-lg leading-relaxed max-w-xl">
-            Connecting physical hardware, sensors and existing enterprise
-            systems into platforms that run in production — not disconnected
-            prototypes.
+            Connecting physical hardware, sensors, AI automation and existing
+            enterprise systems into platforms that run in production — not
+            disconnected prototypes.
           </p>
         </div>
       </section>
 
-      <section className="pb-[3rem]">
-        <div className="wrapper">
-          <Link
-            to={`/case-studies/${flagship.slug}`}
-            data-aos="fade-up"
-            className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-ink p-8 md:p-12 text-white"
-          >
-            <div className="pointer-events-none absolute -left-16 -top-20 w-80 h-80 rounded-full bg-brandIndigo/50 blur-[110px]" />
-            <div className="pointer-events-none absolute right-[-6rem] top-[-4rem] w-96 h-96 rounded-full bg-purpleColor/35 blur-[120px]" />
-            <div className="pointer-events-none absolute right-[8rem] bottom-[-5rem] w-72 h-72 rounded-full bg-primary/20 blur-[100px]" />
-            <div className="relative z-10 grid lg:grid-cols-[1.3fr_1fr] gap-8 lg:gap-10 items-center">
-              <div className="space-y-6">
-                <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur px-4 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase text-white/90">
-                    <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                    {flagship.badge}
-                  </span>
-                  <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur px-4 py-1.5 text-[0.65rem] text-white/70">
-                    <Radio className="w-3 h-3 animate-pulse-glow" />
-                    {flagship.status}
-                  </span>
-                  <span className="text-[0.65rem] text-white/45 tracking-[0.14em] uppercase">
-                    {flagship.category}
-                  </span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold leading-tight max-w-3xl">
-                  {accentTitle(flagship.title, flagship.accent, "text-secondary")}
-                </h2>
-                <p className="text-white/65 text-base md:text-lg max-w-2xl leading-relaxed">
-                  {flagship.subtitle}
-                </p>
-                <span className="inline-flex items-center gap-3 text-sm font-medium text-white mt-2">
-                  Read the full case study
-                  <span className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-brandIndigo group-hover:border-white transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </span>
-              </div>
-              {flagship.cardImage && (
-                <div className="relative rounded-2xl overflow-hidden border border-white/10 aspect-[4/3] lg:aspect-auto lg:h-full min-h-[14rem]">
-                  <img
-                    src={flagship.cardImage}
-                    alt={flagship.cardImageAlt || flagship.title}
-                    loading="lazy"
-                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute inset-0 bg-brandIndigo/20 mix-blend-multiply" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-                </div>
-              )}
-            </div>
-            <div className="relative z-10 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 max-w-2xl mt-8 pt-6">
-              {flagship.stats.map((stat) => (
-                <div key={stat.label} className="px-4 first:pl-0">
-                  <p className="text-2xl md:text-3xl font-bold">{stat.value}</p>
-                  <p className="text-xs text-white/45 uppercase tracking-wide mt-1">
-                    {stat.label}
-                  </p>
-                </div>
-              ))}
-            </div>
-          </Link>
+      <section className="pb-[3rem] space-y-6">
+        <div className="wrapper space-y-6">
+          {featured.map((study) => (
+            <FeaturedCaseStudyBanner key={study.slug} study={study} />
+          ))}
         </div>
       </section>
 

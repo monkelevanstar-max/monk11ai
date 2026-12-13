@@ -9,13 +9,13 @@ import {
   Factory,
   LayoutDashboard,
   PhoneCall,
-  Radio,
   Smartphone,
   Workflow,
 } from "lucide-react";
 import { caseStudies } from "../data/caseStudies";
 import AgencyButton from "../components/ui/AgencyButton";
 import ContactForm from "../components/ContactForm";
+import FeaturedCaseStudyBanner from "../components/FeaturedCaseStudyBanner";
 import Seo from "../components/Seo";
 import TrustLogos from "../components/TrustLogos";
 import { blogs } from "../data/constant";
@@ -244,70 +244,15 @@ const TrustBar = () => (
   </section>
 );
 
-const FeaturedCaseStudy = () => {
-  const flagship = caseStudies[0];
-  return (
-    <section className="wrapper pt-[1rem] pb-[4rem]">
-      <Link
-        to={`/case-studies/${flagship.slug}`}
-        data-aos="fade-up"
-        className="group relative block overflow-hidden rounded-3xl border border-white/10 bg-ink p-8 md:p-12 text-white"
-      >
-        <div className="pointer-events-none absolute -left-16 -top-20 w-80 h-80 rounded-full bg-brandIndigo/50 blur-[110px]" />
-        <div className="pointer-events-none absolute right-[-6rem] top-[-4rem] w-96 h-96 rounded-full bg-purpleColor/35 blur-[120px]" />
-        <div className="pointer-events-none absolute right-[6rem] bottom-[-5rem] w-64 h-64 rounded-full bg-primary/20 blur-[100px]" />
-        <div className="relative z-10 grid lg:grid-cols-[1.3fr_1fr] gap-10 items-center">
-          <div className="space-y-5">
-            <div className="flex flex-wrap items-center gap-3">
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur px-4 py-1.5 text-[0.65rem] font-semibold tracking-[0.14em] uppercase text-white/90">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary" />
-                {flagship.badge}
-              </span>
-              <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] backdrop-blur px-4 py-1.5 text-[0.65rem] text-white/70">
-                <Radio className="w-3 h-3 animate-pulse-glow" />
-                {flagship.status}
-              </span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold leading-tight max-w-xl">
-              {accentTitle(flagship.title, flagship.accent, "text-secondary")}
-            </h2>
-            <p className="text-white/65 text-base md:text-lg max-w-xl leading-relaxed">
-              {flagship.subtitle}
-            </p>
-            <span className="inline-flex items-center gap-3 text-sm font-medium text-white">
-              Read the case study
-              <span className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center shrink-0 group-hover:bg-white group-hover:text-brandIndigo group-hover:border-white transition-colors">
-                <ArrowUpRight className="w-4 h-4" />
-              </span>
-            </span>
-          </div>
-          {flagship.cardImage && (
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 aspect-[4/3] lg:aspect-auto lg:h-full min-h-[12rem]">
-              <img
-                src={flagship.cardImage}
-                alt={flagship.cardImageAlt || flagship.title}
-                loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-brandIndigo/20 mix-blend-multiply" />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent" />
-            </div>
-          )}
-        </div>
-        <div className="relative z-10 grid grid-cols-3 divide-x divide-white/10 border-t border-white/10 mt-6 pt-6 max-w-xl">
-          {flagship.stats.map((stat) => (
-            <div key={stat.label} className="px-4 first:pl-0">
-              <p className="text-xl md:text-2xl font-bold">{stat.value}</p>
-              <p className="text-[0.65rem] text-white/45 uppercase tracking-wide mt-1 leading-tight">
-                {stat.label}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Link>
-    </section>
-  );
-};
+const featuredCaseStudies = caseStudies.filter((item) => item.featured);
+
+const FeaturedCaseStudy = () => (
+  <section className="wrapper pt-[1rem] pb-[4rem] space-y-6">
+    {featuredCaseStudies.map((study) => (
+      <FeaturedCaseStudyBanner key={study.slug} study={study} compact />
+    ))}
+  </section>
+);
 
 const Services = () => (
   <section id="services" className="pt-[5rem] pb-[2rem] scroll-mt-24">
