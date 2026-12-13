@@ -1,0 +1,7 @@
+# https://www.robotstxt.org/robotstxt.html
+User-agent: *
+Allow: /
+Disallow: /thank-you
+
+# Sitemap (update domain if different)
+Sitemap: https://monk11.ai/sitemap.xml
