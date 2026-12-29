@@ -21,3 +21,6 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# session transcript exports (large binary, not meant for version control)
+session-export*.zip
